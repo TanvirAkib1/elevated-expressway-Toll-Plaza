@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevated Express - Toll Plaza Management System</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-road"></i>
+                <span>Elevated Express</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Dashboard</a>
+                <a href="#vehicle-entry" class="nav-link">Vehicle Entry</a>
+                <a href="#toll-rates" class="nav-link">Toll Rates</a>
+                <a href="admin/login.php" class="nav-link">Admin Login</a>
+                <a href="operator/login.php" class="nav-link">Operator Login</a>
+                <a href="#reports" class="nav-link">Reports</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1><span class="highlight">Toll Plaza</span> Management System</h1>
+            <p class="hero-subtitle">Elevated Express Highway - Smart Toll Collection</p>
+            <p class="hero-description">
+                আধুনিক প্রযুক্তি ব্যবহার করে দ্রুত ও নিরাপদ টোল আদায়। 
+                স্বচ্ছ ও দক্ষ সেবার মাধ্যমে যাত্রীদের সুবিধা নিশ্চিত করি।
+            </p>
+            <div class="hero-buttons">
+                <a href="#vehicle-entry" class="btn btn-primary">Vehicle Entry</a>
+                <a href="#toll-rates" class="btn btn-secondary">View Rates</a>
+            </div>
+            <div class="live-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="todayVehicles">1,247</span>
+                    <span class="stat-label">Today's Vehicles</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="todayRevenue">৳2,48,900</span>
+                    <span class="stat-label">Today's Revenue</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="avgWaitTime">1.5 min</span>
+                    <span class="stat-label">Avg Wait Time</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-road hero-icon"></i>
+        </div>
+    </section>
+
+    <!-- Vehicle Entry Section -->
+    <section id="vehicle-entry" class="vehicle-entry">
+        <div class="container">
+            <h2 class="section-title">Vehicle Entry System</h2>
+            <div class="entry-grid">
+                <div class="entry-form">
+                    <h3>New Vehicle Entry</h3>
+                    <form id="vehicleEntryForm">
+                        <div class="form-group">
+                            <label>Vehicle Number</label>
+                            <input type="text" id="vehicleNumber" placeholder="e.g., ঢাকা মেট্রো-গ ১২৩৪৫৬" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Type</label>
+                            <select id="vehicleType" required>
+                                <option value="">Select Vehicle Type</option>
+                                <option value="motorcycle">Motorcycle/CNG</option>
+                                <option value="car">Private Car</option>
+                                <option value="microbus">Microbus</option>
+                                <option value="bus">Bus</option>
+                                <option value="truck">Truck</option>
+                                <option value="trailer">Trailer/Heavy Vehicle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Entry Point</label>
+                            <select id="entryPoint" required>
+                                <option value="">Select Entry Point</option>
+                                <option value="dhaka">Dhaka Entry</option>
+                                <option value="narayanganj">Narayanganj Entry</option>
+                                <option value="cumilla">Cumilla Entry</option>
+                                <option value="chittagong">Chittagong Entry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <select id="destination" required>
+                                <option value="">Select Destination</option>
+                                <option value="dhaka">Dhaka Exit</option>
+                                <option value="narayanganj">Narayanganj Exit</option>
+                                <option value="cumilla">Cumilla Exit</option>
+                                <option value="chittagong">Chittagong Exit</option>
+                            </select>
+                        </div>
+                        <div class="toll-calculation">
+                            <div class="toll-amount">
+                                <span>Toll Amount: </span>
+                                <span id="calculatedToll">৳0</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Process Entry & Collect Toll</button>
+                    </form>
+                </div>
+                <div class="recent-entries">
+                    <h3>Recent Entries</h3>
+                    <div class="entries-list" id="recentEntries">
+                        <div class="entry-item">
+                            <div class="vehicle-info">
+                                <span class="vehicle-num">ঢাকা মেট্রো-গ ১১২২৩৩</span>
+                                <span class="vehicle-type">Private Car</span>
+                            </div>
+                            <div class="entry-details">
+                                <span class="route">Dhaka → Chittagong</span>
+                                <span class="toll-paid">৳200</span>
+                                <span class="entry-time">10:30 AM</span>
+                            </div>
+                        </div>
+                        <div class="entry-item">
+                            <div class="vehicle-info">
+                                <span class="vehicle-num">চট্টগ্রাম-ক ৯৮৭৬৫৪</span>
+                                <span class="vehicle-type">Bus</span>
+                            </div>
+                            <div class="entry-details">
+                                <span class="route">Chittagong → Dhaka</span>
+                                <span class="toll-paid">৳400</span>
+                                <span class="entry-time">10:25 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toll Rates Section -->
+    <section id="toll-rates" class="rates">
+        <div class="container">
+            <h2 class="section-title">Toll Rates</h2>
+            <div class="rates-grid">
+                <div class="rate-card">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Motorcycle/CNG</h3>
+                    <div class="price">৳30</div>
+                    <ul>
+                        <li>Two wheelers</li>
+                        <li>CNG Auto-rickshaw</li>
+                        <li>Light vehicles</li>
+                        <li>Up to 350cc</li>
+                    </ul>
+                </div>
+                <div class="rate-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Private Car</h3>
+                    <div class="price">৳120</div>
+                    <ul>
+                        <li>4-wheeler cars</li>
+                        <li>Jeep/SUV</li>
+                        <li>Pickup truck</li>
+                        <li>Standard toll rate</li>
+                    </ul>
+                </div>
+                <div class="rate-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Bus/Microbus</h3>
+                    <div class="price">৳200</div>
+                    <ul>
+                        <li>Public transport</li>
+                        <li>Microbus</li>
+                        <li>Mini bus</li>
+                        <li>Up to 25 seats</li>
+                    </ul>
+                </div>
+                <div class="rate-card featured">
+                    <i class="fas fa-truck"></i>
+                    <h3>Truck</h3>
+                    <div class="price">৳300</div>
+                    <ul>
+                        <li>Medium trucks</li>
+                        <li>Covered van</li>
+                        <li>Commercial vehicles</li>
+                        <li>2-3 axles</li>
+                    </ul>
+                </div>
+                <div class="rate-card">
+                    <i class="fas fa-trailer"></i>
+                    <h3>Heavy Vehicle</h3>
+                    <div class="price">৳500</div>
+                    <ul>
+                        <li>Heavy trucks</li>
+                        <li>Trailer</li>
+                        <li>Multi-axle vehicles</li>
+                        <li>4+ axles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Options Section -->
+    <section id="login-options" class="login-options">
+        <div class="container">
+            <h2 class="section-title">Access Portal</h2>
+            <div class="login-grid">
+                <div id="admin" class="login-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Admin Portal</h3>
+                    <p>System administration, revenue reports, and toll plaza management</p>
+                    <button class="btn btn-admin" onclick="openLoginModal('admin')">Login as Admin</button>
+                </div>
+                <div id="operator" class="login-card">
+                    <i class="fas fa-user-cog"></i>
+                    <h3>Operator Portal</h3>
+                    <p>Toll collection, vehicle processing, and lane management</p>
+                    <button class="btn btn-operator" onclick="openLoginModal('operator')">Login as Operator</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="reports">
+        <div class="container">
+            <h2 class="section-title">Daily Reports & Analytics</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Revenue Report</h3>
+                    <div class="report-value">৳4,85,600</div>
+                    <p>Today's Total Collection</p>
+                    <div class="report-details">
+                        <span>↗ 12% increase from yesterday</span>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Vehicle Count</h3>
+                    <div class="report-value">2,890</div>
+                    <p>Vehicles Processed Today</p>
+                    <div class="report-breakdown">
+                        <div>Cars: 1,450 | Buses: 680 | Trucks: 760</div>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Average Processing Time</h3>
+                    <div class="report-value">1.2 min</div>
+                    <p>Per Vehicle Processing</p>
+                    <div class="report-details">
+                        <span>✓ Target: Under 2 minutes</span>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>System Status</h3>
+                    <div class="report-value status-good">All Clear</div>
+                    <p>All lanes operational</p>
+                    <div class="lane-status">
+                        <span class="lane active">Lane 1: Active</span>
+                        <span class="lane active">Lane 2: Active</span>
+                        <span class="lane active">Lane 3: Active</span>
+                        <span class="lane active">Lane 4: Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Elevated Express Toll Plaza</h2>
+                    <p>
+                        ২০২০ সাল থেকে আমরা বাংলাদেশের প্রধান মহাসড়কে আধুনিক টোল প্লাজা সেবা দিয়ে আসছি। 
+                        আমাদের লক্ষ্য হলো দ্রুত, স্বচ্ছ এবং নির্ভরযোগ্য টোল আদায়ের মাধ্যমে যাত্রীদের সুবিধা নিশ্চিত করা।
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>50 লক্ষ+</h3>
+                            <p>মোট যানবাহন সেবা</p>
+                        </div>
+                        <div class="stat">
+                            <h3>4টি</h3>
+                            <p>টোল লেন</p>
+                        </div>
+                        <div class="stat">
+                            <h3>99.8%</h3>
+                            <p>সিস্টেম আপটাইম</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-road"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Emergency Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Toll Plaza Control Room</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+880 1700-TOLL (8655)</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>control@elevatedexpress.bd</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Dhaka-Chittagong Highway, Km 25</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Operations</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h4>Report an Issue</h4>
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="tel" placeholder="Your Phone" required>
+                        <select required>
+                            <option value="">Select Issue Type</option>
+                            <option value="payment">Payment Problem</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="suggestion">Suggestion</option>
+                        </select>
+                        <textarea placeholder="Describe the issue" rows="4" required></textarea>
+                        <button type="submit" class="btn btn-primary">Submit Report</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-road"></i>
+                    <span>Elevated Express Toll Plaza</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Dashboard</a>
+                    <a href="#toll-rates">Rates</a>
+                    <a href="#reports">Reports</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elevated Express Toll Plaza Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2 id="modalTitle">Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toll rates mapping
+        const tollRates = {
+            'motorcycle': 30,
+            'car': 120,
+            'microbus': 200,
+            'bus': 200,
+            'truck': 300,
+            'trailer': 500
+        };
+
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Toll calculation
+        function calculateToll() {
+            const vehicleType = document.getElementById('vehicleType').value;
+            const entryPoint = document.getElementById('entryPoint').value;
+            const destination = document.getElementById('destination').value;
+            
+            if (vehicleType && entryPoint && destination && entryPoint !== destination) {
+                const baseToll = tollRates[vehicleType] || 0;
+                document.getElementById('calculatedToll').textContent = `৳${baseToll}`;
+            } else {
+                document.getElementById('calculatedToll').textContent = '৳0';
+            }
+        }
+
+        // Add event listeners for toll calculation
+        document.getElementById('vehicleType')?.addEventListener('change', calculateToll);
+        document.getElementById('entryPoint')?.addEventListener('change', calculateToll);
+        document.getElementById('destination')?.addEventListener('change', calculateToll);
+
+        // Vehicle entry form submission
+        document.getElementById('vehicleEntryForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const vehicleNumber = document.getElementById('vehicleNumber').value;
+            const vehicleType = document.getElementById('vehicleType').value;
+            const entryPoint = document.getElementById('entryPoint').value;
+            const destination = document.getElementById('destination').value;
+            const tollAmount = document.getElementById('calculatedToll').textContent;
+            
+            if (vehicleNumber && vehicleType && entryPoint && destination) {
+                // Add to recent entries
+                addRecentEntry(vehicleNumber, vehicleType, entryPoint, destination, tollAmount);
+                
+                // Reset form
+                this.reset();
+                document.getElementById('calculatedToll').textContent = '৳0';
+                
+                // Show success message
+                alert(`Vehicle ${vehicleNumber} processed successfully!\nToll collected: ${tollAmount}`);
+                
+                // Update dashboard stats
+                updateDashboardStats();
+            }
+        });
+
+        // Add recent entry
+        function addRecentEntry(vehicleNum, vehicleType, entry, destination, toll) {
+            const recentEntries = document.getElementById('recentEntries');
+            const currentTime = new Date().toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            const entryItem = document.createElement('div');
+            entryItem.className = 'entry-item';
+            entryItem.innerHTML = `
+                <div class="vehicle-info">
+                    <span class="vehicle-num">${vehicleNum}</span>
+                    <span class="vehicle-type">${vehicleType}</span>
+                </div>
+                <div class="entry-details">
+                    <span class="route">${entry} → ${destination}</span>
+                    <span class="toll-paid">${toll}</span>
+                    <span class="entry-time">${currentTime}</span>
+                </div>
+            `;
+            
+            recentEntries.insertBefore(entryItem, recentEntries.firstChild);
+            
+            // Keep only last 5 entries
+            if (recentEntries.children.length > 5) {
+                recentEntries.removeChild(recentEntries.lastChild);
+            }
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const todayVehicles = document.getElementById('todayVehicles');
+            const todayRevenue = document.getElementById('todayRevenue');
+            
+            if (todayVehicles) {
+                let currentCount = parseInt(todayVehicles.textContent.replace(/,/g, ''));
+                todayVehicles.textContent = (currentCount + 1).toLocaleString();
+            }
+            
+            if (todayRevenue) {
+                let currentRevenue = parseInt(todayRevenue.textContent.replace(/[৳,]/g, ''));
+                const newToll = parseInt(document.getElementById('calculatedToll').textContent.replace('৳', ''));
+                todayRevenue.textContent = `৳${(currentRevenue + newToll).toLocaleString()}`;
+            }
+        }
+
+        // Login modal functions
+        function openLoginModal(type) {
+            const modal = document.getElementById('loginModal');
+            const modalTitle = document.getElementById('modalTitle');
+            modalTitle.textContent = type === 'admin' ? 'Admin Login' : 'Operator Login';
+            modal.style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Active navigation link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Simulate live updates for dashboard
+        setInterval(() => {
+            const avgWaitTime = document.getElementById('avgWaitTime');
+            if (avgWaitTime) {
+                const times = ['1.2 min', '1.5 min', '1.8 min', '1.1 min', '1.3 min'];
+                avgWaitTime.textContent = times[Math.floor(Math.random() * times.length)];
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>
